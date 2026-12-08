@@ -3,239 +3,118 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NACRI — Streetwear</title>
+  <title>NACRI — Premium Streetwear</title>
   <style>
-    :root {
-      --bg: #ffffff;
-      --text: #111111;
-      --muted: #666666;
-      --border: #e6e6e6;
-      --card: #fafafa;
-      --accent: #111111;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0d0d0d;
+      color: #f5f5f5;
+      padding: 24px 16px 60px;
     }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-    }
-
-    .tag {
-      font-size: 12px;
-      color: var(--muted);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .hero {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 36px 20px 20px;
-      text-align: center;
-    }
-
-    .hero h1 {
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
-    }
-
-    .hero p {
-      font-size: 14px;
-      color: var(--muted);
-    }
-
+    .container { max-width: 960px; margin: 0 auto; }
+    h1 { font-size: 28px; letter-spacing: 2px; margin-bottom: 6px; }
+    .subtitle { color: #b5b5b5; margin-bottom: 24px; font-size: 14px; }
     .grid {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 20px 20px 56px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
     }
-
-    .product-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 20px;
+    .card {
+      background: #171717;
+      border: 1px solid #2a2a2a;
+      border-radius: 14px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
+      gap: 14px;
     }
-
-    .studio-frame {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      aspect-ratio: 4 / 5;
+    .img-box {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #222;
+      border-radius: 10px;
+      overflow: hidden;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      position: relative;
     }
-
-    .swatch-preview {
-      width: 112px;
-      height: 112px;
-      border-radius: 999px;
-      border: 1px solid rgba(0, 0, 0, 0.14);
-      margin-bottom: 14px;
-      transition: background-color 0.2s ease;
-    }
-
-    .studio-label {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .studio-color-name {
-      font-size: 15px;
-      font-weight: 700;
-      margin-top: 4px;
-    }
-
-    .product-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .product-title {
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .product-price {
-      font-size: 18px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .option-group {
-      margin-top: 14px;
-    }
-
-    .option-label {
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 8px;
     }
-
-    .pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .pill {
-      appearance: none;
-      background: #ffffff;
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      font-size: 12px;
-      font-weight: 600;
+    .no-img { color: #999; font-size: 13px; padding: 12px; text-align: center; }
+    .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .title { font-size: 18px; font-weight: 700; }
+    .price-wrap { text-align: right; }
+    .price { font-size: 17px; font-weight: 700; color: #fff; }
+    .alt-price { font-size: 12px; color: #aaa; }
+    .group-label { font-size: 12px; color: #bdbdbd; margin-bottom: 8px; display: block; }
+    .sizes { display: flex; flex-wrap: wrap; gap: 8px; }
+    .size-btn {
+      background: #222;
+      color: #eee;
+      border: 1px solid #383838;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
       cursor: pointer;
+    }
+    .size-btn.active { background: #fff; color: #111; border-color: #fff; font-weight: 600; }
+    .colors { display: flex; flex-wrap: wrap; gap: 10px; }
+    .color-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-    }
-
-    .pill.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
+      gap: 7px;
+      background: #222;
+      color: #eee;
+      border: 1px solid #383838;
       border-radius: 999px;
-      border: 1px solid rgba(0, 0, 0, 0.2);
-      flex-shrink: 0;
-    }
-
-    .wa-btn {
-      width: 100%;
-      background: var(--accent);
-      color: #ffffff;
-      border: none;
-      padding: 14px 18px;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      padding: 6px 11px;
+      font-size: 12px;
       cursor: pointer;
     }
-
-    .wa-btn:hover {
-      opacity: 0.9;
+    .color-btn.active { border-color: #fff; background: #2c2c2c; font-weight: 600; }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.35);
+      flex-shrink: 0;
+    }
+    .wa-btn {
+      margin-top: auto;
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: #25d366;
+      color: #09150d;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">NACRI</div>
-    <div class="tag">Streetwear</div>
-  </header>
-
-  <section class="hero">
+  <div class="container">
     <h1>NACRI STREETWEAR</h1>
-    <p>Select your piece, size, and colorway to order directly on WhatsApp.</p>
-  </section>
-
-  <main class="grid" id="store-grid"></main>
+    <p class="subtitle">Select your piece, size, and colorway to order directly on WhatsApp</p>
+    <main class="grid" id="store-grid"></main>
+  </div>
 
   <script>
     const WHATSAPP_NUMBER = "212684981115";
 
     const COLORS = [
-  { name: "Green Mint", hex: "#98d8c8", image: "green-mint.jpg" },
-  { name: "Jet Black", hex: "#141414", image: "black.jpg" },
-  { name: "Heather Gris", hex: "#b8bdc2" },
-  { name: "Light Pink", hex: "#f4c7d0", image: "light-pink.jpg" },
-  { name: "White", hex: "#f9f9f9" }
-];
+      { name: "Green Mint", hex: "#98d8c8", image: "green-mint.jpg" },
+      { name: "Jet Black", hex: "#141414", image: "black.jpg" },
+      { name: "Heather Gris", hex: "#b8bdc2" },
+      { name: "Light Pink", hex: "#f4c7d0", image: "light-pink.jpg" },
+      { name: "White", hex: "#f9f9f9" }
+    ];
 
     const PRODUCTS = [
       {
@@ -243,126 +122,165 @@
         title: "Zip-Up Hoodie",
         defaultSize: "Taille L",
         sizes: ["Taille M", "Taille L", "Taille XL"],
-        prices: { "Taille M": 249 },
+        prices: { "Taille M": 249, "Taille L": 249, "Taille XL": 249 },
         altPrice: 269
       },
       {
         id: "capuche",
         title: "Capuche",
-        defaultSize: "Taille M,L,XL",
+        defaultSize: "Taille M",
         sizes: ["Taille M", "Taille L", "Taille XL"],
-        prices: { "Taille M": 199 },
+        prices: { "Taille M": 199, "Taille L": 199, "Taille XL": 199 },
         altPrice: 219
       }
     ];
 
-    const state = {
-      "zip-up-hoodie": { size: "Taille L", color: COLORS[0].name, price: 249 },
-      "capuche": { size: "Taille M", color: COLORS[0].name, price: 199 }
-    };
+    const grid = document.getElementById("store-grid");
 
-    function getColorHex(colorName) {
-      const found = COLORS.find((c) => c.name === colorName);
-      return found ? found.hex : "#98d8c8";
+    function getColorImage(colorObj) {
+      if (colorObj && colorObj.image) return colorObj.image;
+      const firstWithImage = COLORS.find((c) => Boolean(c.image));
+      return firstWithImage ? firstWithImage.image : "";
+    }
+
+    function buildWhatsAppUrl(productTitle, size, price, colorName) {
+      const text = `Salaaam NACRI, bghit ncommandi ${productTitle} - ${size} - Couleur: ${colorName} (${price} DH)`;
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
     }
 
     function renderStore() {
-      const grid = document.getElementById("store-grid");
       grid.innerHTML = "";
 
       PRODUCTS.forEach((product) => {
-        const current = state[product.id];
+        let selectedSize = product.defaultSize || product.sizes[0];
+        let selectedColor = COLORS[0];
+
         const card = document.createElement("article");
-        card.className = "product-card";
+        card.className = "card";
 
-        const sizePills = product.sizes
-          .map(
-            (sz) =>
-              `<button type="button" class="pill ${current.size === sz ? "active" : ""}" data-role="size" data-id="${product.id}" data-val="${sz}">${sz}</button>`
-          )
-          .join("");
+        const imgBox = document.createElement("div");
+        imgBox.className = "img-box";
+        const img = document.createElement("img");
+        img.alt = `${product.title} - ${selectedColor.name}`;
+        const noImg = document.createElement("div");
+        noImg.className = "no-img";
+        noImg.textContent = "Image unavailable";
+        imgBox.appendChild(img);
 
-        const pricePills = [product.prices[current.size], product.altPrice]
-          .filter((v, idx, arr) => v !== undefined && arr.indexOf(v) === idx)
-          .map(
-            (pr) =>
-              `<button type="button" class="pill ${current.price === pr ? "active" : ""}" data-role="price" data-id="${product.id}" data-val="${pr}">${pr} DH</button>`
-          )
-          .join("");
+        const top = document.createElement("div");
+        top.className = "card-top";
+        const titleEl = document.createElement("h2");
+        titleEl.className = "title";
+        titleEl.textContent = product.title;
 
-        const colorPills = COLORS.map(
-          (col) =>
-            `<button type="button" class="pill ${current.color === col.name ? "active" : ""}" data-role="color" data-id="${product.id}" data-val="${col.name}"><span class="dot" style="background:${col.hex}"></span>${col.name}</button>`
-        ).join("");
+        const priceWrap = document.createElement("div");
+        priceWrap.className = "price-wrap";
+        const priceEl = document.createElement("div");
+        priceEl.className = "price";
+        const altEl = document.createElement("div");
+        altEl.className = "alt-price";
+        altEl.textContent = `Alt: ${product.altPrice} DH`;
+        priceWrap.appendChild(priceEl);
+        priceWrap.appendChild(altEl);
+        top.appendChild(titleEl);
+        top.appendChild(priceWrap);
 
-        card.innerHTML = `
-          <div>
-            <div class="studio-frame">
-              <div class="swatch-preview" style="background:${getColorHex(current.color)}"></div>
-              <div class="studio-label">${product.title}</div>
-              <div class="studio-color-name">${current.color} — ${current.size}</div>
-            </div>
+        const sizeGroup = document.createElement("div");
+        const sizeLabel = document.createElement("span");
+        sizeLabel.className = "group-label";
+        sizeLabel.textContent = "Taille:";
+        const sizesBox = document.createElement("div");
+        sizesBox.className = "sizes";
 
-            <div class="product-top">
-              <h2 class="product-title">${product.title}</h2>
-              <div class="product-price">${current.price} DH</div>
-            </div>
+        const sizeButtons = product.sizes.map((sz) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "size-btn";
+          btn.textContent = sz;
+          btn.addEventListener("click", () => {
+            selectedSize = sz;
+            updateUI();
+          });
+          sizesBox.appendChild(btn);
+          return btn;
+        });
 
-            <div class="option-group">
-              <span class="option-label">Size</span>
-              <div class="pills">${sizePills}</div>
-            </div>
+        sizeGroup.appendChild(sizeLabel);
+        sizeGroup.appendChild(sizesBox);
 
-            <div class="option-group">
-              <span class="option-label">Option</span>
-              <div class="pills">${pricePills}</div>
-            </div>
+        const colorGroup = document.createElement("div");
+        const colorLabel = document.createElement("span");
+        colorLabel.className = "group-label";
+        colorLabel.textContent = "Couleur:";
+        const colorsBox = document.createElement("div");
+        colorsBox.className = "colors";
 
-            <div class="option-group">
-              <span class="option-label">Color</span>
-              <div class="pills">${colorPills}</div>
-            </div>
-          </div>
+        const colorButtons = COLORS.map((col) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "color-btn";
+          const swatch = document.createElement("span");
+          swatch.className = "swatch";
+          swatch.style.backgroundColor = col.hex;
+          const label = document.createElement("span");
+          label.textContent = col.name;
+          btn.appendChild(swatch);
+          btn.appendChild(label);
+          btn.addEventListener("click", () => {
+            selectedColor = col;
+            updateUI();
+          });
+          colorsBox.appendChild(btn);
+          return btn;
+        });
 
-          <button type="button" class="wa-btn" data-role="order" data-id="${product.id}">Order on WhatsApp</button>
-        `;
+        colorGroup.appendChild(colorLabel);
+        colorGroup.appendChild(colorsBox);
 
+        const waLink = document.createElement("a");
+        waLink.className = "wa-btn";
+        waLink.target = "_blank";
+        waLink.rel = "noopener noreferrer";
+        waLink.textContent = "Commander sur WhatsApp";
+
+        function updateUI() {
+          const currentPrice = product.prices[selectedSize] ?? Object.values(product.prices)[0];
+          priceEl.textContent = `${currentPrice} DH`;
+
+          const imgSrc = getColorImage(selectedColor);
+          if (imgSrc) {
+            if (noImg.parentNode) noImg.remove();
+            if (!img.parentNode) imgBox.appendChild(img);
+            img.src = imgSrc;
+            img.alt = `${product.title} - ${selectedColor.name}`;
+          } else {
+            if (img.parentNode) img.remove();
+            if (!noImg.parentNode) imgBox.appendChild(noImg);
+          }
+
+          sizeButtons.forEach((b) => {
+            b.classList.toggle("active", b.textContent === selectedSize);
+          });
+
+          colorButtons.forEach((b, idx) => {
+            b.classList.toggle("active", COLORS[idx].name === selectedColor.name);
+          });
+
+          waLink.href = buildWhatsAppUrl(product.title, selectedSize, currentPrice, selectedColor.name);
+        }
+
+        img.addEventListener("error", () => {
+          if (img.parentNode) img.remove();
+          if (!noImg.parentNode) imgBox.appendChild(noImg);
+        });
+
+        updateUI();
+        card.appendChild(imgBox);
+        card.appendChild(top);
+        card.appendChild(sizeGroup);
+        card.appendChild(colorGroup);
+        card.appendChild(waLink);
         grid.appendChild(card);
-      });
-
-      grid.querySelectorAll("[data-role='size']").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.dataset.id;
-          state[id].size = btn.dataset.val;
-          renderStore();
-        });
-      });
-
-      grid.querySelectorAll("[data-role='price']").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.dataset.id;
-          state[id].price = Number(btn.dataset.val);
-          renderStore();
-        });
-      });
-
-      grid.querySelectorAll("[data-role='color']").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.dataset.id;
-          state[id].color = btn.dataset.val;
-          renderStore();
-        });
-      });
-
-      grid.querySelectorAll("[data-role='order']").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.dataset.id;
-          const prod = PRODUCTS.find((p) => p.id === id);
-          const sel = state[id];
-          const text = `Salaaam NACRI, I want to order ${prod.title} (${sel.color}, ${sel.size}) — ${sel.price} DH`;
-          const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-          window.open(url, "_blank", "noopener,noreferrer");
-        });
       });
     }
 
