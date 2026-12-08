@@ -164,4 +164,209 @@
     .pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 8
+      gap: 8px;
+    }
+
+    .pill {
+      appearance: none;
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+    }
+
+    .wa-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 14px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .wa-btn:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">NACRI</div>
+    <div class="tag">Streetwear</div>
+  </header>
+
+  <section class="hero">
+    <h1>NACRI Essentials</h1>
+    <p>Select your piece, size, and colorway to order directly on WhatsApp.</p>
+  </section>
+
+  <main class="grid" id="store-grid"></main>
+
+  <script>
+    const WHATSAPP_NUMBER = "212684981115";
+
+    const COLORS = [
+      { name: "Green Mint", hex: "#98d8c8" },
+      { name: "Jet Black", hex: "#141414" },
+      { name: "Heather Gris", hex: "#b8bdc2" },
+      { name: "Light Pink", hex: "#f4c7d0" },
+      { name: "White", hex: "#f9f9f9" }
+    ];
+
+    const PRODUCTS = [
+      {
+        id: "zip-up-hoodie",
+        title: "Zip-Up Hoodie",
+        defaultSize: "Taille L",
+        sizes: ["Taille L"],
+        prices: { "Taille L": 249 },
+        altPrice: 269
+      },
+      {
+        id: "capuche",
+        title: "Capuche",
+        defaultSize: "Taille M",
+        sizes: ["Taille M"],
+        prices: { "Taille M": 199 },
+        altPrice: 219
+      }
+    ];
+
+    const state = {
+      "zip-up-hoodie": { size: "Taille L", color: COLORS[0].name, price: 249 },
+      "capuche": { size: "Taille M", color: COLORS[0].name, price: 199 }
+    };
+
+    function getColorHex(colorName) {
+      const found = COLORS.find((c) => c.name === colorName);
+      return found ? found.hex : "#98d8c8";
+    }
+
+    function renderStore() {
+      const grid = document.getElementById("store-grid");
+      grid.innerHTML = "";
+
+      PRODUCTS.forEach((product) => {
+        const current = state[product.id];
+        const card = document.createElement("article");
+        card.className = "product-card";
+
+        const sizePills = product.sizes
+          .map(
+            (sz) =>
+              `<button type="button" class="pill ${current.size === sz ? "active" : ""}" data-role="size" data-id="${product.id}" data-val="${sz}">${sz}</button>`
+          )
+          .join("");
+
+        const pricePills = [product.prices[current.size], product.altPrice]
+          .filter((v, idx, arr) => v !== undefined && arr.indexOf(v) === idx)
+          .map(
+            (pr) =>
+              `<button type="button" class="pill ${current.price === pr ? "active" : ""}" data-role="price" data-id="${product.id}" data-val="${pr}">${pr} DH</button>`
+          )
+          .join("");
+
+        const colorPills = COLORS.map(
+          (col) =>
+            `<button type="button" class="pill ${current.color === col.name ? "active" : ""}" data-role="color" data-id="${product.id}" data-val="${col.name}"><span class="dot" style="background:${col.hex}"></span>${col.name}</button>`
+        ).join("");
+
+        card.innerHTML = `
+          <div>
+            <div class="studio-frame">
+              <div class="swatch-preview" style="background:${getColorHex(current.color)}"></div>
+              <div class="studio-label">${product.title}</div>
+              <div class="studio-color-name">${current.color} — ${current.size}</div>
+            </div>
+
+            <div class="product-top">
+              <h2 class="product-title">${product.title}</h2>
+              <div class="product-price">${current.price} DH</div>
+            </div>
+
+            <div class="option-group">
+              <span class="option-label">Size</span>
+              <div class="pills">${sizePills}</div>
+            </div>
+
+            <div class="option-group">
+              <span class="option-label">Option</span>
+              <div class="pills">${pricePills}</div>
+            </div>
+
+            <div class="option-group">
+              <span class="option-label">Color</span>
+              <div class="pills">${colorPills}</div>
+            </div>
+          </div>
+
+          <button type="button" class="wa-btn" data-role="order" data-id="${product.id}">Order on WhatsApp</button>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll("[data-role='size']").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          state[id].size = btn.dataset.val;
+          renderStore();
+        });
+      });
+
+      grid.querySelectorAll("[data-role='price']").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          state[id].price = Number(btn.dataset.val);
+          renderStore();
+        });
+      });
+
+      grid.querySelectorAll("[data-role='color']").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          state[id].color = btn.dataset.val;
+          renderStore();
+        });
+      });
+
+      grid.querySelectorAll("[data-role='order']").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          const prod = PRODUCTS.find((p) => p.id === id);
+          const sel = state[id];
+          const text = `Salaaam NACRI, I want to order ${prod.title} (${sel.color}, ${sel.size}) — ${sel.price} DH`;
+          const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+          window.open(url, "_blank", "noopener,noreferrer");
+        });
+      });
+    }
+
+    renderStore();
+  </script>
+</body>
+</html>
