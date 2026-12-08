@@ -3,125 +3,684 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NACRI — Premium Streetwear</title>
+  <title>NACRI STREETWEAR — Official Store</title>
   <style>
+    :root {
+      --bg: #09090b;
+      --surface: #111114;
+      --surface-2: #18181c;
+      --border: #27272a;
+      --text: #ffffff;
+      --muted: #a1a1aa;
+      --buy: #16a34a;
+      --buy-hover: #15803d;
+      --out: #ef4444;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #0d0d0d;
-      color: #f5f5f5;
-      padding: 24px 16px 60px;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 72px;
+      line-height: 1.45;
     }
-    .container { max-width: 960px; margin: 0 auto; }
-    h1 { font-size: 28px; letter-spacing: 2px; margin-bottom: 6px; }
-    .subtitle { color: #b5b5b5; margin-bottom: 24px; font-size: 14px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(9, 9, 11, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-tab {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-tab.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .bag-tab {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid #3f3f46;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bag-tab span {
+      background: var(--buy);
+      color: var(--text);
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+      font-size: 11px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 22px auto 0;
+      padding: 0 16px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .section-note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 18px;
     }
+
     .card {
-      background: #171717;
-      border: 1px solid #2a2a2a;
-      border-radius: 14px;
-      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 14px;
     }
-    .img-box {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: #222;
-      border-radius: 10px;
-      overflow: hidden;
+
+    .card.is-out {
+      opacity: 0.78;
+    }
+
+    .media {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
     }
-    .img-box img {
+
+    .media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .no-img { color: #999; font-size: 13px; padding: 12px; text-align: center; }
-    .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .title { font-size: 18px; font-weight: 700; }
-    .price-wrap { text-align: right; }
-    .price { font-size: 17px; font-weight: 700; color: #fff; }
-    .alt-price { font-size: 12px; color: #aaa; }
-    .group-label { font-size: 12px; color: #bdbdbd; margin-bottom: 8px; display: block; }
-    .sizes { display: flex; flex-wrap: wrap; gap: 8px; }
-    .size-btn {
-      background: #222;
-      color: #eee;
-      border: 1px solid #383838;
-      border-radius: 8px;
-      padding: 7px 12px;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .size-btn.active { background: #fff; color: #111; border-color: #fff; font-weight: 600; }
-    .colors { display: flex; flex-wrap: wrap; gap: 10px; }
-    .color-btn {
-      display: inline-flex;
+
+    .media-placeholder {
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 7px;
-      background: #222;
-      color: #eee;
-      border: 1px solid #383838;
-      border-radius: 999px;
-      padding: 6px 11px;
+      gap: 8px;
+      color: var(--muted);
       font-size: 12px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .swatch-ring {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .status-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .status-in {
+      background: rgba(22, 163, 74, 0.18);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+    }
+
+    .status-out {
+      background: rgba(239, 68, 68, 0.18);
+      color: #f87171;
+      border: 1px solid rgba(248, 113, 113, 0.4);
+    }
+
+    .card-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .card-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .piece-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .color-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .price-box {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .price-main {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .price-alt {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .size-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .sizes-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .size-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 6px;
+      font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
     }
-    .color-btn.active { border-color: #fff; background: #2c2c2c; font-weight: 600; }
-    .swatch {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.35);
-      flex-shrink: 0;
+
+    .size-btn.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
     }
-    .wa-btn {
-      margin-top: auto;
-      display: block;
-      text-align: center;
+
+    .size-btn.size-out {
+      color: #71717a;
+      border-color: #27272a;
+      background: #121215;
+      text-decoration: line-through;
+    }
+
+    .size-btn.size-out.active {
+      background: #3f1d20;
+      color: #fca5a5;
+      border-color: #ef4444;
       text-decoration: none;
-      background: #25d366;
-      color: #09150d;
-      font-weight: 700;
+    }
+
+    .buy-btn {
+      margin-top: auto;
+      width: 100%;
+      background: var(--buy);
+      color: var(--text);
+      border: none;
+      border-radius: 8px;
       padding: 12px 14px;
-      border-radius: 10px;
       font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
+
+    .buy-btn:hover { background: var(--buy-hover); }
+
+    .buy-btn.is-out {
+      background: #27272a;
+      color: #a1a1aa;
+      cursor: not-allowed;
+    }
+
+    /* SEARCH PANEL */
+    .search-bar-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid #3f3f46;
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--text); }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /* ADD TO BUY / CONFIRMER COMMANDE PANEL */
+    .bag-layout {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .bag-layout { grid-template-columns: 1fr; }
+    }
+
+    .panel-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .panel-box h2 {
+      font-size: 17px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bag-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bag-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bag-item-title { font-size: 14px; font-weight: 700; }
+    .bag-item-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .bag-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn, .remove-btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .remove-btn {
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .field-group { margin-bottom: 12px; }
+    .field-group label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field-input {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .field-input:focus { border-color: var(--text); }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin: 12px 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .confirm-btn {
+      width: 100%;
+      background: var(--buy);
+      color: var(--text);
+      border: none;
+      border-radius: 8px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
+
+    .confirm-btn:hover { background: var(--buy-hover); }
+    .confirm-btn:disabled {
+      background: #27272a;
+      color: #71717a;
+      cursor: not-allowed;
+    }
+
+    /* STOCK MANAGEMENT PANEL */
+    .stock-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+
+    .stock-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stock-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .piece-toggle-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .size-stock-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .size-toggle-btn {
+      background: #12261a;
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .size-toggle-btn.is-out {
+      background: #2a1215;
+      color: #f87171;
+      border-color: rgba(248, 113, 113, 0.4);
+    }
+
+    .empty-box {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>NACRI STREETWEAR</h1>
-    <p class="subtitle">Select your piece, size, and colorway to order directly on WhatsApp</p>
-    <main class="grid" id="store-grid"></main>
-  </div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand">NACRI STREETWEAR</div>
+        <div class="brand-sub">Black &amp; White Edition</div>
+      </div>
+      <nav class="nav-group" aria-label="Store navigation">
+        <button type="button" class="nav-tab active" data-tab="market">Market</button>
+        <button type="button" class="nav-tab" data-tab="search">Search</button>
+        <button type="button" class="nav-tab" data-tab="stock">Stock</button>
+        <button type="button" class="bag-tab" data-tab="bag">
+          Add to Buy <span id="bag-count">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- MARKET: Kol hoodie o kol loun 3ndo carte rassou, b' selection dyal taille ghir -->
+    <section id="panel-market" class="panel active">
+      <div class="section-head">
+        <div>
+          <h1 class="section-title">Market</h1>
+          <p class="section-note">Kol hoodie w kol loun f' carte بوحدو — khtar taille w brk 3la Buy.</p>
+        </div>
+      </div>
+      <div class="grid" id="market-grid"></div>
+    </section>
+
+    <!-- SEARCH: Blasa dyal l'ba7th -->
+    <section id="panel-search" class="panel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Search</h2>
+          <p class="section-note">Qllb b' l'ism, l'loun, l'taille, wla 7alt stock.</p>
+        </div>
+      </div>
+      <div class="search-bar-wrap">
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Search Zip-Up Hoodie, Capuche, Green Mint, Jet Black, Heather Gris, Light Pink, White, Taille M/L/XL..."
+        />
+        <div class="filter-chips" id="search-chips">
+          <button type="button" class="chip active" data-filter="all">All</button>
+          <button type="button" class="chip" data-filter="Zip-Up Hoodie">Zip-Up Hoodie</button>
+          <button type="button" class="chip" data-filter="Capuche">Capuche</button>
+          <button type="button" class="chip" data-filter="in-stock">In Stock</button>
+          <button type="button" class="chip" data-filter="out-of-stock">Out of Stock</button>
+        </div>
+      </div>
+      <div class="grid" id="search-grid"></div>
+    </section>
+
+    <!-- STOCK: T7kkem f' Out of stock dyal kol taille wla kol hoodie/loun -->
+    <section id="panel-stock" class="panel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Stock Control</h2>
+          <p class="section-note">Brk 3la ay taille wla hoodie باش trddha Out of stock wla In stock.</p>
+        </div>
+      </div>
+      <div class="stock-grid" id="stock-grid"></div>
+    </section>
+
+    <!-- ADD TO BUY -> CONFIRMER COMMANDE -->
+    <section id="panel-bag" class="panel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Add to Buy</h2>
+          <p class="section-note">Ra3i l'pièces li zdtiha w brk 3la Confirmer Commande.</p>
+        </div>
+      </div>
+      <div class="bag-layout">
+        <div class="panel-box">
+          <h2>Selected Items</h2>
+          <div class="bag-items" id="bag-items"></div>
+        </div>
+        <div class="panel-box">
+          <h2>Confirmer Commande</h2>
+          <div class="field-group">
+            <label for="customer-name">Ism dyalk</label>
+            <input type="text" id="customer-name" class="field-input" placeholder="Ism kamil" />
+          </div>
+          <div class="field-group">
+            <label for="customer-city">L'mdina / Adresse</label>
+            <input type="text" id="customer-city" class="field-input" placeholder="Salé / Casablanca..." />
+          </div>
+          <div class="summary-line">
+            <span>Total</span>
+            <strong id="bag-total">0 DH</strong>
+          </div>
+          <button type="button" id="confirm-order-btn" class="confirm-btn" disabled>
+            Confirmer Commande
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <script>
     const WHATSAPP_NUMBER = "212684981115";
+    const STOCK_STORAGE_KEY = "nacri_pro_stock_v1";
+
+    const SIZES = ["Taille M", "Taille L", "Taille XL"];
 
     const COLORS = [
-      { name: "Green Mint", hex: "#98d8c8", image: "green-mint.jpg" },
-      { name: "Jet Black", hex: "#141414", image: "black.jpg" },
+      { name: "Green Mint", hex: "#98d8c8", image: "green-mint.jpg.JPG" },
+      { name: "Jet Black", hex: "#141414", image: "black.jpg.JPG" },
       { name: "Heather Gris", hex: "#b8bdc2" },
-      { name: "Light Pink", hex: "#f4c7d0", image: "light-pink.jpg" },
+      { name: "Light Pink", hex: "#f4c7d0", image: "light-pink.jpg.JPG" },
       { name: "White", hex: "#f9f9f9" }
     ];
 
-    const PRODUCTS = [
+    const MODELS = [
       {
         id: "zip-up-hoodie",
         title: "Zip-Up Hoodie",
         defaultSize: "Taille L",
-        sizes: ["Taille M", "Taille L", "Taille XL"],
         prices: { "Taille M": 249, "Taille L": 249, "Taille XL": 249 },
         altPrice: 269
       },
@@ -129,162 +688,517 @@
         id: "capuche",
         title: "Capuche",
         defaultSize: "Taille M",
-        sizes: ["Taille M", "Taille L", "Taille XL"],
         prices: { "Taille M": 199, "Taille L": 199, "Taille XL": 199 },
         altPrice: 219
       }
     ];
 
-    const grid = document.getElementById("store-grid");
+    // Kol hoodie + kol loun = carte wahda بوحدها (10 cards total)
+    const CATALOG = [];
+    MODELS.forEach((model) => {
+      COLORS.forEach((color) => {
+        CATALOG.push({
+          sku: `${model.id}__${color.name.toLowerCase().replace(/\s+/g, "-")}`,
+          modelId: model.id,
+          title: model.title,
+          colorName: color.name,
+          hex: color.hex,
+          image: color.image || "",
+          defaultSize: model.defaultSize,
+          prices: model.prices,
+          altPrice: model.altPrice
+        });
+      });
+    });
 
-    function getColorImage(colorObj) {
-      if (colorObj && colorObj.image) return colorObj.image;
-      const firstWithImage = COLORS.find((c) => Boolean(c.image));
-      return firstWithImage ? firstWithImage.image : "";
+    function buildDefaultStock() {
+      const state = { piecesOut: {}, sizesOut: {} };
+      CATALOG.forEach((item) => {
+        state.piecesOut[item.sku] = false;
+        SIZES.forEach((sz) => {
+          state.sizesOut[`${item.sku}::${sz}`] = false;
+        });
+      });
+      return state;
     }
 
-    function buildWhatsAppUrl(productTitle, size, price, colorName) {
-      const text = `Salaaam NACRI, bghit ncommandi ${productTitle} - ${size} - Couleur: ${colorName} (${price} DH)`;
-      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    function loadStock() {
+      const base = buildDefaultStock();
+      try {
+        const raw = JSON.parse(localStorage.getItem(STOCK_STORAGE_KEY) || "{}");
+        if (raw.piecesOut && typeof raw.piecesOut === "object") {
+          Object.keys(base.piecesOut).forEach((k) => {
+            if (typeof raw.piecesOut[k] === "boolean") base.piecesOut[k] = raw.piecesOut[k];
+          });
+        }
+        if (raw.sizesOut && typeof raw.sizesOut === "object") {
+          Object.keys(base.sizesOut).forEach((k) => {
+            if (typeof raw.sizesOut[k] === "boolean") base.sizesOut[k] = raw.sizesOut[k];
+          });
+        }
+      } catch (_) {}
+      return base;
     }
 
-    function renderStore() {
+    let stockState = loadStock();
+
+    function saveStock() {
+      try {
+        localStorage.setItem(STOCK_STORAGE_KEY, JSON.stringify(stockState));
+      } catch (_) {}
+    }
+
+    function isSizeOut(sku, size) {
+      return Boolean(stockState.piecesOut[sku] || stockState.sizesOut[`${sku}::${size}`]);
+    }
+
+    function isPieceOut(sku) {
+      if (stockState.piecesOut[sku]) return true;
+      return SIZES.every((sz) => Boolean(stockState.sizesOut[`${sku}::${sz}`]));
+    }
+
+    // State dyal kol carte f' Market & Search (taille l'mkhtara بوحدها)
+    const selectedSizeBySku = {};
+    CATALOG.forEach((item) => {
+      selectedSizeBySku[item.sku] = item.defaultSize;
+    });
+
+    // Add to Buy cart
+    let buyBag = [];
+
+    function getBagTotalCount() {
+      return buyBag.reduce((sum, entry) => sum + entry.qty, 0);
+    }
+
+    function getBagTotalPrice() {
+      return buyBag.reduce((sum, entry) => sum + entry.price * entry.qty, 0);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".nav-tab, .bag-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === `panel-${tabName}`);
+      });
+      if (tabName === "bag") renderBag();
+      if (tabName === "stock") renderStock();
+    }
+
+    function addToBuy(item, size) {
+      if (isSizeOut(item.sku, size) || isPieceOut(item.sku)) return;
+      const unitPrice = item.prices[size];
+      const existing = buyBag.find((entry) => entry.sku === item.sku && entry.size === size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        buyBag.push({
+          sku: item.sku,
+          title: item.title,
+          colorName: item.colorName,
+          size,
+          price: unitPrice,
+          qty: 1
+        });
+      }
+      updateBagBadge();
+      switchTab("bag");
+    }
+
+    function updateBagBadge() {
+      document.getElementById("bag-count").textContent = String(getBagTotalCount());
+    }
+
+    function createSingleColorCard(item) {
+      const card = document.createElement("article");
+      const pieceOut = isPieceOut(item.sku);
+      card.className = `card${pieceOut ? " is-out" : ""}`;
+
+      const media = document.createElement("div");
+      media.className = "media";
+
+      const placeholder = document.createElement("div");
+      placeholder.className = "media-placeholder";
+      const ring = document.createElement("span");
+      ring.className = "swatch-ring";
+      ring.style.backgroundColor = item.hex;
+      const phText = document.createElement("span");
+      phText.textContent = item.colorName;
+      placeholder.appendChild(ring);
+      placeholder.appendChild(phText);
+      media.appendChild(placeholder);
+
+      if (item.image) {
+        const img = document.createElement("img");
+        img.src = item.image;
+        img.alt = `${item.title} - ${item.colorName}`;
+        img.addEventListener("load", () => {
+          placeholder.style.display = "none";
+        });
+        img.addEventListener("error", () => {
+          img.style.display = "none";
+          placeholder.style.display = "flex";
+        });
+        media.appendChild(img);
+      }
+
+      const badge = document.createElement("span");
+      badge.className = `status-pill ${pieceOut ? "status-out" : "status-in"}`;
+      badge.textContent = pieceOut ? "Out of stock" : "In stock";
+      media.appendChild(badge);
+
+      const body = document.createElement("div");
+      body.className = "card-body";
+
+      const topRow = document.createElement("div");
+      topRow.className = "card-row";
+
+      const leftInfo = document.createElement("div");
+      const titleEl = document.createElement("div");
+      titleEl.className = "piece-title";
+      titleEl.textContent = item.title;
+      const colorSub = document.createElement("div");
+      colorSub.className = "color-sub";
+      colorSub.textContent = item.colorName;
+      leftInfo.appendChild(titleEl);
+      leftInfo.appendChild(colorSub);
+
+      let activeSize = selectedSizeBySku[item.sku] || item.defaultSize;
+      if (isSizeOut(item.sku, activeSize)) {
+        const firstAvailable = SIZES.find((sz) => !isSizeOut(item.sku, sz));
+        if (firstAvailable) activeSize = firstAvailable;
+      }
+      selectedSizeBySku[item.sku] = activeSize;
+
+      const priceBox = document.createElement("div");
+      priceBox.className = "price-box";
+      const priceMain = document.createElement("div");
+      priceMain.className = "price-main";
+      priceMain.textContent = `${item.prices[activeSize]} DH`;
+      const priceAlt = document.createElement("div");
+      priceAlt.className = "price-alt";
+      priceAlt.textContent = `${item.altPrice} DH`;
+      priceBox.appendChild(priceMain);
+      priceBox.appendChild(priceAlt);
+
+      topRow.appendChild(leftInfo);
+      topRow.appendChild(priceBox);
+
+      const sizeBlock = document.createElement("div");
+      const sizeLabel = document.createElement("span");
+      sizeLabel.className = "size-label";
+      sizeLabel.textContent = "Taille";
+      const sizesRow = document.createElement("div");
+      sizesRow.className = "sizes-row";
+
+      const buyBtn = document.createElement("button");
+      buyBtn.type = "button";
+      buyBtn.className = "buy-btn";
+
+      function refreshCardSelection() {
+        const outForSize = isSizeOut(item.sku, activeSize);
+        priceMain.textContent = `${item.prices[activeSize]} DH`;
+
+        if (pieceOut || outForSize) {
+          badge.textContent = "Out of stock";
+          badge.className = "status-pill status-out";
+          buyBtn.textContent = "Out of stock";
+          buyBtn.className = "buy-btn is-out";
+          buyBtn.disabled = true;
+        } else {
+          badge.textContent = "In stock";
+          badge.className = "status-pill status-in";
+          buyBtn.textContent = "Buy";
+          buyBtn.className = "buy-btn";
+          buyBtn.disabled = false;
+        }
+      }
+
+      SIZES.forEach((sz) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const szOut = isSizeOut(item.sku, sz);
+        btn.className = `size-btn${sz === activeSize ? " active" : ""}${szOut ? " size-out" : ""}`;
+        btn.textContent = sz.replace("Taille ", "");
+        btn.title = szOut ? `${sz} — Out of stock` : sz;
+        btn.addEventListener("click", () => {
+          activeSize = sz;
+          selectedSizeBySku[item.sku] = sz;
+          sizesRow.querySelectorAll(".size-btn").forEach((b) => {
+            b.classList.toggle("active", b === btn);
+          });
+          refreshCardSelection();
+        });
+        sizesRow.appendChild(btn);
+      });
+
+      buyBtn.addEventListener("click", () => {
+        addToBuy(item, activeSize);
+      });
+
+      refreshCardSelection();
+
+      sizeBlock.appendChild(sizeLabel);
+      sizeBlock.appendChild(sizesRow);
+
+      body.appendChild(topRow);
+      body.appendChild(sizeBlock);
+      body.appendChild(buyBtn);
+
+      card.appendChild(media);
+      card.appendChild(body);
+      return card;
+    }
+
+    function renderMarket() {
+      const grid = document.getElementById("market-grid");
+      grid.innerHTML = "";
+      CATALOG.forEach((item) => {
+        grid.appendChild(createSingleColorCard(item));
+      });
+    }
+
+    let activeSearchFilter = "all";
+    const searchInput = document.getElementById("search-input");
+
+    function renderSearch() {
+      const grid = document.getElementById("search-grid");
+      grid.innerHTML = "";
+      const query = (searchInput.value || "").trim().toLowerCase();
+
+      const matches = CATALOG.filter((item) => {
+        const pieceOut = isPieceOut(item.sku);
+        const matchesChip =
+          activeSearchFilter === "all" ||
+          activeSearchFilter === item.title ||
+          (activeSearchFilter === "in-stock" && !pieceOut) ||
+          (activeSearchFilter === "out-of-stock" && pieceOut);
+
+        if (!matchesChip) return false;
+        if (!query) return true;
+
+        const textBlob = [
+          item.title,
+          item.colorName,
+          pieceOut ? "out of stock sala" : "in stock available",
+          ...SIZES
+        ]
+          .join(" ")
+          .toLowerCase();
+
+        return textBlob.includes(query);
+      });
+
+      if (matches.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-box";
+        empty.textContent = "Ma kayn 7ta résultat b'had l'ba7th.";
+        grid.appendChild(empty);
+        return;
+      }
+
+      matches.forEach((item) => {
+        grid.appendChild(createSingleColorCard(item));
+      });
+    }
+
+    function renderStock() {
+      const grid = document.getElementById("stock-grid");
       grid.innerHTML = "";
 
-      PRODUCTS.forEach((product) => {
-        let selectedSize = product.defaultSize || product.sizes[0];
-        let selectedColor = COLORS[0];
+      CATALOG.forEach((item) => {
+        const pieceOut = isPieceOut(item.sku);
+        const card = document.createElement("div");
+        card.className = "stock-card";
 
-        const card = document.createElement("article");
-        card.className = "card";
+        const head = document.createElement("div");
+        head.className = "stock-head";
 
-        const imgBox = document.createElement("div");
-        imgBox.className = "img-box";
-        const img = document.createElement("img");
-        img.alt = `${product.title} - ${selectedColor.name}`;
-        const noImg = document.createElement("div");
-        noImg.className = "no-img";
-        noImg.textContent = "Image unavailable";
-        imgBox.appendChild(img);
+        const info = document.createElement("div");
+        const titleEl = document.createElement("div");
+        titleEl.className = "piece-title";
+        titleEl.textContent = `${item.title} — ${item.colorName}`;
+        const subEl = document.createElement("div");
+        subEl.className = "color-sub";
+        subEl.textContent = pieceOut ? "Status: Out of stock" : "Status: In stock";
+        info.appendChild(titleEl);
+        info.appendChild(subEl);
 
-        const top = document.createElement("div");
-        top.className = "card-top";
-        const titleEl = document.createElement("h2");
-        titleEl.className = "title";
-        titleEl.textContent = product.title;
+        const pieceBtn = document.createElement("button");
+        pieceBtn.type = "button";
+        pieceBtn.className = "piece-toggle-btn";
+        pieceBtn.textContent = stockState.piecesOut[item.sku] ? "Enable Hoodie" : "Hoodie Out";
+        pieceBtn.addEventListener("click", () => {
+          stockState.piecesOut[item.sku] = !stockState.piecesOut[item.sku];
+          saveStock();
+          renderAll();
+        });
 
-        const priceWrap = document.createElement("div");
-        priceWrap.className = "price-wrap";
-        const priceEl = document.createElement("div");
-        priceEl.className = "price";
-        const altEl = document.createElement("div");
-        altEl.className = "alt-price";
-        altEl.textContent = `Alt: ${product.altPrice} DH`;
-        priceWrap.appendChild(priceEl);
-        priceWrap.appendChild(altEl);
-        top.appendChild(titleEl);
-        top.appendChild(priceWrap);
+        head.appendChild(info);
+        head.appendChild(pieceBtn);
 
-        const sizeGroup = document.createElement("div");
-        const sizeLabel = document.createElement("span");
-        sizeLabel.className = "group-label";
-        sizeLabel.textContent = "Taille:";
-        const sizesBox = document.createElement("div");
-        sizesBox.className = "sizes";
+        const sizesWrap = document.createElement("div");
+        sizesWrap.className = "size-stock-list";
 
-        const sizeButtons = product.sizes.map((sz) => {
+        SIZES.forEach((sz) => {
+          const out = isSizeOut(item.sku, sz);
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "size-btn";
-          btn.textContent = sz;
+          btn.className = `size-toggle-btn${out ? " is-out" : ""}`;
+          btn.textContent = `${sz.replace("Taille ", "")}: ${out ? "Out of stock" : "In stock"}`;
           btn.addEventListener("click", () => {
-            selectedSize = sz;
-            updateUI();
+            if (stockState.piecesOut[item.sku]) {
+              stockState.piecesOut[item.sku] = false;
+              SIZES.forEach((s) => {
+                stockState.sizesOut[`${item.sku}::${s}`] = s !== sz;
+              });
+            } else {
+              const key = `${item.sku}::${sz}`;
+              stockState.sizesOut[key] = !stockState.sizesOut[key];
+            }
+            saveStock();
+            renderAll();
           });
-          sizesBox.appendChild(btn);
-          return btn;
+          sizesWrap.appendChild(btn);
         });
 
-        sizeGroup.appendChild(sizeLabel);
-        sizeGroup.appendChild(sizesBox);
-
-        const colorGroup = document.createElement("div");
-        const colorLabel = document.createElement("span");
-        colorLabel.className = "group-label";
-        colorLabel.textContent = "Couleur:";
-        const colorsBox = document.createElement("div");
-        colorsBox.className = "colors";
-
-        const colorButtons = COLORS.map((col) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "color-btn";
-          const swatch = document.createElement("span");
-          swatch.className = "swatch";
-          swatch.style.backgroundColor = col.hex;
-          const label = document.createElement("span");
-          label.textContent = col.name;
-          btn.appendChild(swatch);
-          btn.appendChild(label);
-          btn.addEventListener("click", () => {
-            selectedColor = col;
-            updateUI();
-          });
-          colorsBox.appendChild(btn);
-          return btn;
-        });
-
-        colorGroup.appendChild(colorLabel);
-        colorGroup.appendChild(colorsBox);
-
-        const waLink = document.createElement("a");
-        waLink.className = "wa-btn";
-        waLink.target = "_blank";
-        waLink.rel = "noopener noreferrer";
-        waLink.textContent = "Commander sur WhatsApp";
-
-        function updateUI() {
-          const currentPrice = product.prices[selectedSize] ?? Object.values(product.prices)[0];
-          priceEl.textContent = `${currentPrice} DH`;
-
-          const imgSrc = getColorImage(selectedColor);
-          if (imgSrc) {
-            if (noImg.parentNode) noImg.remove();
-            if (!img.parentNode) imgBox.appendChild(img);
-            img.src = imgSrc;
-            img.alt = `${product.title} - ${selectedColor.name}`;
-          } else {
-            if (img.parentNode) img.remove();
-            if (!noImg.parentNode) imgBox.appendChild(noImg);
-          }
-
-          sizeButtons.forEach((b) => {
-            b.classList.toggle("active", b.textContent === selectedSize);
-          });
-
-          colorButtons.forEach((b, idx) => {
-            b.classList.toggle("active", COLORS[idx].name === selectedColor.name);
-          });
-
-          waLink.href = buildWhatsAppUrl(product.title, selectedSize, currentPrice, selectedColor.name);
-        }
-
-        img.addEventListener("error", () => {
-          if (img.parentNode) img.remove();
-          if (!noImg.parentNode) imgBox.appendChild(noImg);
-        });
-
-        updateUI();
-        card.appendChild(imgBox);
-        card.appendChild(top);
-        card.appendChild(sizeGroup);
-        card.appendChild(colorGroup);
-        card.appendChild(waLink);
+        card.appendChild(head);
+        card.appendChild(sizesWrap);
         grid.appendChild(card);
       });
     }
 
-    renderStore();
+    function renderBag() {
+      const listEl = document.getElementById("bag-items");
+      const totalEl = document.getElementById("bag-total");
+      const confirmBtn = document.getElementById("confirm-order-btn");
+
+      listEl.innerHTML = "";
+      updateBagBadge();
+
+      if (buyBag.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-box";
+        empty.textContent = "L'bag khawi daba. Brk 3la Buy f' ay hoodie باش tzido hna.";
+        listEl.appendChild(empty);
+        totalEl.textContent = "0 DH";
+        confirmBtn.disabled = true;
+        return;
+      }
+
+      buyBag.forEach((entry, idx) => {
+        const row = document.createElement("div");
+        row.className = "bag-item";
+
+        const details = document.createElement("div");
+        const t = document.createElement("div");
+        t.className = "bag-item-title";
+        t.textContent = `${entry.title} — ${entry.colorName}`;
+        const m = document.createElement("div");
+        m.className = "bag-item-meta";
+        m.textContent = `${entry.size} · ${entry.price * entry.qty} DH`;
+        details.appendChild(t);
+        details.appendChild(m);
+
+        const actions = document.createElement("div");
+        actions.className = "bag-actions";
+
+        const minusBtn = document.createElement("button");
+        minusBtn.type = "button";
+        minusBtn.className = "qty-btn";
+        minusBtn.textContent = "-";
+        minusBtn.addEventListener("click", () => {
+          if (entry.qty > 1) entry.qty -= 1;
+          else buyBag.splice(idx, 1);
+          renderBag();
+        });
+
+        const qtySpan = document.createElement("span");
+        qtySpan.textContent = String(entry.qty);
+        qtySpan.style.fontSize = "13px";
+        qtySpan.style.fontWeight = "700";
+        qtySpan.style.padding = "0 4px";
+
+        const plusBtn = document.createElement("button");
+        plusBtn.type = "button";
+        plusBtn.className = "qty-btn";
+        plusBtn.textContent = "+";
+        plusBtn.addEventListener("click", () => {
+          entry.qty += 1;
+          renderBag();
+        });
+
+        const remBtn = document.createElement("button");
+        remBtn.type = "button";
+        remBtn.className = "remove-btn";
+        remBtn.textContent = "✕";
+        remBtn.addEventListener("click", () => {
+          buyBag.splice(idx, 1);
+          renderBag();
+        });
+
+        actions.appendChild(minusBtn);
+        actions.appendChild(qtySpan);
+        actions.appendChild(plusBtn);
+        actions.appendChild(remBtn);
+
+        row.appendChild(details);
+        row.appendChild(actions);
+        listEl.appendChild(row);
+      });
+
+      totalEl.textContent = `${getBagTotalPrice()} DH`;
+      confirmBtn.disabled = false;
+    }
+
+    document.getElementById("confirm-order-btn").addEventListener("click", () => {
+      if (buyBag.length === 0) return;
+      const nameVal = (document.getElementById("customer-name").value || "").trim();
+      const cityVal = (document.getElementById("customer-city").value || "").trim();
+
+      const lines = buyBag.map(
+        (e) => `- ${e.title} (${e.colorName}) | ${e.size} x${e.qty} = ${e.price * e.qty} DH`
+      );
+      const msg = [
+        "Salaaam NACRI STREETWEAR, bghit nconfirmer la commande dyali:",
+        ...lines,
+        `Total: ${getBagTotalPrice()} DH`,
+        nameVal ? `Nom: ${nameVal}` : "",
+        cityVal ? `Ville: ${cityVal}` : ""
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    });
+
+    document.querySelectorAll(".nav-tab, .bag-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        switchTab(btn.dataset.tab);
+      });
+    });
+
+    document.querySelectorAll("#search-chips .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        activeSearchFilter = chip.dataset.filter;
+        document.querySelectorAll("#search-chips .chip").forEach((c) => {
+          c.classList.toggle("active", c === chip);
+        });
+        renderSearch();
+      });
+    });
+
+    searchInput.addEventListener("input", renderSearch);
+
+    function renderAll() {
+      renderMarket();
+      renderSearch();
+      renderStock();
+      renderBag();
+    }
+
+    renderAll();
   </script>
 </body>
 </html>
